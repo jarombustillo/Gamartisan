@@ -5,6 +5,8 @@
 @section('content')
 <div class="pt-24 min-h-screen">
     <div class="max-w-6xl mx-auto px-6 py-8">
+        @include('partials.flash')
+
         <!-- Breadcrumb -->
         <div class="flex items-center gap-2 text-sm text-gray-500 mb-8">
             <a href="{{ route('home') }}" class="hover:text-forest">Home</a>
@@ -19,7 +21,7 @@
             <div>
                 @if($product->prodImage)
                     <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
-                        <img src="{{ asset($product->prodImage) }}" alt="{{ $product->prodName }}" class="w-full h-[500px] object-cover">
+                        <img src="{{ $product->image_url }}" alt="{{ $product->prodName }}" class="w-full h-[500px] object-cover">
                     </div>
                 @else
                     <div class="bg-white rounded-2xl shadow-lg h-[500px] flex items-center justify-center">
@@ -49,6 +51,9 @@
                     <div>
                         <p class="text-sm text-gray-500">Handcrafted by</p>
                         <p class="font-medium text-gray-800">{{ $product->artist->fullName ?? 'Unknown Artist' }}</p>
+                        @if(in_array(session('user_type'), ['buyer', 'artist'], true) && !(session('user_type') === 'artist' && (int) $product->artistID === (int) session('user_id')))
+                            @include('partials.contact-link', ['url' => $product->artist->contactLink ?? null, 'empty' => 'No contact link yet'])
+                        @endif
                     </div>
                 </div>
 
@@ -74,8 +79,13 @@
                     </div>
                 </div>
 
-                <!-- Buy / Cart Buttons -->
-                @if(session('user_type') === 'buyer' || session('user_type') === 'artist')
+                <!-- Buy / Cart Buttons (buyers and sellers; sellers can't buy their own) -->
+                @php $isOwnProduct = session('user_type') === 'artist' && (int) $product->artistID === (int) session('user_id'); @endphp
+                @if($isOwnProduct)
+                    <a href="{{ route('artist.products.edit', $product) }}" class="block w-full text-center border-2 border-ochre text-ochre py-4 rounded-xl font-semibold text-lg hover:bg-ochre hover:text-white transition-colors">
+                        This is your product — Edit Listing
+                    </a>
+                @elseif(in_array(session('user_type'), ['buyer', 'artist'], true))
                     @if($product->prodStock > 0)
                         <div class="flex gap-3">
                             <form action="{{ route('cart.add', $product) }}" method="POST" class="flex-1">

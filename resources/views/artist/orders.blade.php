@@ -43,7 +43,10 @@
                         <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 text-sm font-medium text-gray-800">#{{ $order->orderID }}</td>
                             <td class="px-6 py-4 text-sm text-gray-600">{{ $order->product->prodName ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-600">{{ $order->buyer->fullName ?? 'N/A' }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">
+                                {{ $order->buyer->fullName ?? 'N/A' }}
+                                <div>@include('partials.contact-link', ['url' => $order->buyer->contactLink ?? null, 'empty' => 'No contact link'])</div>
+                            </td>
                             <td class="px-6 py-4 text-sm font-medium text-green-700">₱{{ number_format($order->sellerAmount, 2) }}</td>
                             <td class="px-6 py-4 text-sm text-gray-600">{{ $order->orderDate ? $order->orderDate->format('M d, Y') : 'N/A' }}</td>
                             <td class="px-6 py-4">

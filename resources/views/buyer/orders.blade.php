@@ -45,14 +45,17 @@
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-3">
                                     @if($order->product && $order->product->prodImage)
-                                        <img src="{{ asset($order->product->prodImage) }}" alt="" class="w-10 h-10 rounded-lg object-cover">
+                                        <img src="{{ $order->product->image_url }}" alt="" class="w-10 h-10 rounded-lg object-cover">
                                     @else
                                         <div class="w-10 h-10 bg-gray-100 rounded-lg"></div>
                                     @endif
                                     <span class="text-sm text-gray-800">{{ $order->product->prodName ?? 'N/A' }}</span>
                                 </div>
                             </td>
-                            <td class="px-6 py-4 text-sm text-gray-600">{{ $order->artist->fullName ?? 'N/A' }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">
+                                {{ $order->artist->fullName ?? 'N/A' }}
+                                <div>@include('partials.contact-link', ['url' => $order->artist->contactLink ?? null])</div>
+                            </td>
                             <td class="px-6 py-4 text-sm text-gray-600">{{ $order->ordQuantity }}</td>
                             <td class="px-6 py-4 text-sm font-medium text-gray-800">₱{{ number_format($order->ordTotalPrice, 2) }}</td>
                             <td class="px-6 py-4 text-sm text-gray-600">{{ $order->orderDate ? $order->orderDate->format('M d, Y') : 'N/A' }}</td>
