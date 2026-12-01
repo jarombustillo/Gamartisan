@@ -102,6 +102,43 @@ class SecurityFixesTest extends TestCase
         $this->assertSame(1, $product->fresh()->prodStock);
     }
 
+    public function test_buying_more_than_stock_shows_the_reason_on_the_checkout_page(): void
+    {
+        $product = $this->product(stock: 2);
+
+        $this->asBuyer()->from(route('checkout', $product))
+            ->followingRedirects()
+            ->post(route('checkout.store', $product), [
+                'ordQuantity' => 5,
+                'payMethod' => 'Cash on Delivery',
+                'charityID' => $this->charity->charityID,
+                'checkout_token' => str_repeat('q', 40),
+            ])
+            ->assertOk()
+            ->assertSee('Vase only has 2 item(s) in stock.')
+            ->assertSee('value="5"', false); // keeps what they typed
+
+        $this->assertSame(0, Order::count());
+    }
+
+    public function test_checkout_quantity_input_is_capped_at_stock(): void
+    {
+        $product = $this->product(stock: 3);
+
+        $this->asBuyer()->get(route('checkout', $product))
+            ->assertOk()
+            ->assertSee('max="3"', false);
+    }
+
+    public function test_product_page_shows_flash_errors(): void
+    {
+        $product = $this->product(stock: 0, status: 'unavailable');
+
+        $this->asBuyer()->followingRedirects()->get(route('checkout', $product))
+            ->assertOk()
+            ->assertSee('This product is currently out of stock.');
+    }
+
     public function test_last_item_marks_product_unavailable(): void
     {
         $product = $this->product(stock: 1);

@@ -7,6 +7,8 @@
     <div class="max-w-4xl mx-auto px-6 py-8">
         <h1 class="font-display text-3xl font-bold text-forest-dark mb-8">Checkout</h1>
 
+        @include('partials.flash')
+
         @if($errors->any())
             <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
                 <ul class="list-disc list-inside">
@@ -47,9 +49,10 @@
                     <!-- Quantity -->
                     <div class="bg-white rounded-xl shadow-sm p-6">
                         <h3 class="text-lg font-semibold text-gray-800 mb-4">Quantity</h3>
-                        <input type="number" name="ordQuantity" id="ordQuantity" value="{{ old('ordQuantity', 1) }}" min="1"
+                        <input type="number" name="ordQuantity" id="ordQuantity" value="{{ old('ordQuantity', 1) }}" min="1" max="{{ $product->prodStock }}" required
                             class="w-32 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent outline-none text-center"
-                            onchange="updateTotal()">
+                            oninput="updateTotal()">
+                        <p class="text-sm text-gray-500 mt-2">{{ $product->prodStock }} available</p>
                     </div>
 
                     <!-- Payment Method -->
