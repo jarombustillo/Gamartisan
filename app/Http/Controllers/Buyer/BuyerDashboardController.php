@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Buyer;
 use App\Http\Controllers\Controller;
 use App\Models\Buyer;
 use App\Models\Order;
+use App\Support\ContactLink;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -76,6 +77,7 @@ class BuyerDashboardController extends Controller
             'midName' => 'nullable|string|max:100',
             'lastName' => 'required|string|max:100',
             'email' => 'required|email|unique:buyers,email,' . $buyer->buyerID . ',buyerID',
+            'contactLink' => ContactLink::rules(),
         ]);
 
         $buyer->update($validated);

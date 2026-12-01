@@ -51,6 +51,9 @@
                     <div>
                         <p class="text-sm text-gray-500">Handcrafted by</p>
                         <p class="font-medium text-gray-800">{{ $product->artist->fullName ?? 'Unknown Artist' }}</p>
+                        @if(in_array(session('user_type'), ['buyer', 'artist'], true) && !(session('user_type') === 'artist' && (int) $product->artistID === (int) session('user_id')))
+                            @include('partials.contact-link', ['url' => $product->artist->contactLink ?? null, 'empty' => 'No contact link yet'])
+                        @endif
                     </div>
                 </div>
 

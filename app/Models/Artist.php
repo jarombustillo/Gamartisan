@@ -34,6 +34,7 @@ class Artist extends Model
         'email',
         'artPass',
         'artBio',
+        'contactLink',
         'status',
     ];
 
@@ -96,6 +97,7 @@ class Artist extends Model
                     'email' => $email,
                     'password' => Hash::make(Str::random(64)),
                     'status' => 'active',
+                    'contactLink' => $artist->contactLink, // so sellers they buy from can reach them
                 ]);
 
                 $artist->buyerID = $buyer->buyerID;
