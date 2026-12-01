@@ -11,6 +11,7 @@ use App\Models\Admin;
 use App\Models\Notification;
 use App\Models\Review;
 use App\Support\ProductImage;
+use App\Support\ContactLink;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -264,9 +265,12 @@ class ArtistDashboardController extends Controller
             'lastName' => 'required|string|max:100',
             'email' => 'required|email|unique:artists,email,' . $artist->artistID . ',artistID',
             'artBio' => 'nullable|string',
+            'contactLink' => ContactLink::rules(),
         ]);
 
         $artist->update($validated);
+        // Their purchases are filed under a linked buyer profile; sellers they buy from see its link.
+        $artist->buyerProfile?->update(['contactLink' => $artist->contactLink]);
         session(['user_name' => $artist->firstName]);
 
         return back()->with('success', 'Profile updated successfully!');

@@ -49,6 +49,15 @@
                     class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent outline-none" required>
             </div>
 
+            <div>
+                <label for="contactLink" class="block text-sm font-medium text-gray-700 mb-2">Contact Link <span class="text-gray-400 font-normal">(optional)</span></label>
+                <input type="url" id="contactLink" name="contactLink" value="{{ old('contactLink', $buyer->contactLink) }}" maxlength="255"
+                    placeholder="https://facebook.com/your.profile"
+                    class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent outline-none">
+                <p class="text-xs text-gray-500 mt-1">Your Facebook, Instagram, or other social profile. Only sellers you order from can see it, so they can contact you about your order.</p>
+                @error('contactLink')<p class="text-sm text-red-600 mt-1">{{ $message }}</p>@enderror
+            </div>
+
             <button type="submit" class="bg-forest hover:bg-forest-dark text-white px-6 py-2 rounded-lg transition-colors">
                 Update Profile
             </button>

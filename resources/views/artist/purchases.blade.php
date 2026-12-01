@@ -52,7 +52,10 @@
                                     <span class="text-sm text-gray-800">{{ $order->product->prodName ?? 'N/A' }}</span>
                                 </div>
                             </td>
-                            <td class="px-6 py-4 text-sm text-gray-600">{{ $order->artist->fullName ?? 'N/A' }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">
+                                {{ $order->artist->fullName ?? 'N/A' }}
+                                <div>@include('partials.contact-link', ['url' => $order->artist->contactLink ?? null])</div>
+                            </td>
                             <td class="px-6 py-4 text-sm text-gray-600">{{ $order->ordQuantity }}</td>
                             <td class="px-6 py-4 text-sm font-medium text-gray-800">₱{{ number_format($order->ordTotalPrice, 2) }}</td>
                             <td class="px-6 py-4 text-sm text-gray-600">{{ $order->orderDate ? $order->orderDate->format('M d, Y') : 'N/A' }}</td>

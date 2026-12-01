@@ -31,6 +31,7 @@ class Buyer extends Model
         'email',
         'password',
         'status',
+        'contactLink',
     ];
 
     /**
